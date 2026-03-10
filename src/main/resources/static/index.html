@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapURL</title>
+    <style>
+        :root {
+            --page: #f5efe6;
+            --paper: #fffaf3;
+            --panel: #f2e7d8;
+            --text: #223030;
+            --muted: #5e6866;
+            --line: #d5c2ae;
+            --accent: #996044;
+            --accent-strong: #7c4a30;
+            --danger: #c0392b;
+            --danger-hover: #992d22;
+            --success-bg: #edf5ef;
+            --success-line: #bfd7c5;
+            --error-bg: #fff0eb;
+            --error-line: #efc6bc;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(153,96,68,0.12), transparent 24%),
+                linear-gradient(160deg, #f8f4ed 0%, #f3ebdf 52%, #eadcc8 100%);
+            padding: 24px;
+        }
+
+        a { color: var(--accent-strong); }
+        button, input { font: inherit; }
+
+        .page {
+            width: min(780px, 100%);
+            margin: 0 auto;
+        }
+
+        /* ── Card ── */
+        .card {
+            background: rgba(255,250,243,0.96);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            box-shadow: 0 20px 44px rgba(70,49,36,0.12);
+            overflow: hidden;
+        }
+
+        .header {
+            padding: 30px 30px 18px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            font-size: 0.84rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .title {
+            margin: 0;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            line-height: 1.05;
+            font-weight: 600;
+        }
+
+        .intro {
+            margin: 14px 0 0;
+            max-width: 58ch;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .card-body { padding: 0; }
+
+        /* ── Panels (create / stats) ── */
+        .panel { padding: 28px 30px; }
+
+        .panel-title {
+            margin: 0 0 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-strong);
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--line);
+            margin: 0;
+        }
+
+        /* ── Form ── */
+        .form { display: grid; gap: 18px; }
+
+        .field { display: grid; gap: 8px; }
+        .field span { font-size: 0.96rem; }
+
+        .input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: #fffdfa;
+            color: var(--text);
+        }
+
+        .input:focus {
+            outline: 2px solid rgba(153,96,68,0.2);
+            border-color: var(--accent);
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        /* ── Buttons ── */
+        .button {
+            width: fit-content;
+            min-width: 160px;
+            border: 0;
+            border-radius: 999px;
+            padding: 13px 20px;
+            background: linear-gradient(135deg, #875038, #a96b4c);
+            color: #fffaf6;
+            cursor: pointer;
+            transition: transform 140ms ease, filter 140ms ease;
+        }
+
+        .button:hover { filter: brightness(1.05); transform: translateY(-1px); }
+        .button:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+        .button-danger {
+            background: linear-gradient(135deg, #a93226, #c0392b);
+            min-width: 140px;
+        }
+
+        .button-ghost {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            min-width: 100px;
+        }
+
+        .button-ghost:hover {
+            background: var(--panel);
+            filter: none;
+            transform: none;
+        }
+
+        /* ── Messages ── */
+        .message {
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 16px;
+            line-height: 1.6;
+        }
+
+        .message.success {
+            background: var(--success-bg);
+            border: 1px solid var(--success-line);
+        }
+
+        .message.error {
+            background: var(--error-bg);
+            border: 1px solid var(--error-line);
+            color: #7b2e1f;
+        }
+
+        .message-title { margin: 0 0 12px; font-size: 1rem; }
+        .message p { margin: 6px 0; word-break: break-word; }
+
+        /* ── Badge ── */
+        .badge-expired {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: #fdecea;
+            border: 1px solid #f5c6c0;
+            color: var(--danger);
+            font-size: 0.8rem;
+            vertical-align: middle;
+        }
+
+        /* ── Delete zone ── */
+        .delete-zone { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--success-line); }
+
+        .confirm-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .confirm-row span { font-size: 0.95rem; color: var(--muted); }
+
+        /* ── Footer API note ── */
+        .api-note {
+            margin-top: 18px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.87rem;
+            line-height: 1.8;
+        }
+
+        code {
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.7);
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel" src="/app.jsx"></script>
+</body>
+</html>
