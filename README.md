@@ -47,6 +47,12 @@ H2 console: **http://localhost:8080/h2-console** (JDBC URL: `jdbc:h2:file:./data
 ./mvnw test
 ```
 
+## Build artifact
+
+```bash
+./mvnw -DskipTests package
+```
+
 ## Configuration
 
 All in `src/main/resources/application.properties`:
@@ -125,3 +131,7 @@ All errors return `{ "timestamp": "...", "message": "..." }` with appropriate HT
 | 404 Not Found | Short code doesn't exist |
 | 409 Conflict | Custom code already taken |
 | 410 Gone | Short URL has expired |
+
+## Architecture
+
+High-level system design is included in `SnapURLHLD.drawio`.
