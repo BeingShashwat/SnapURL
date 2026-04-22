@@ -135,3 +135,5 @@ All errors return `{ "timestamp": "...", "message": "..." }` with appropriate HT
 ## Architecture
 
 High-level system design is included in `SnapURLHLD.drawio`.
+
+Last updated: April 2026.
